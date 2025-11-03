@@ -14,7 +14,45 @@ import {
   calculateDeliveryDate,
   getApprovalLevel,
   BUDGET_CODES,
+  CATALOG_ITEMS,
 } from './mockData'
+
+export async function parseOrderWithLLM(text: string): Promise<OrderItem[]> {
+  const prompt = spark.llmPrompt`You are a procurement assistant analyzing an order request. Extract the items, quantities, and match them to available catalog items.
+
+Order request: "${text}"
+
+Available catalog items:
+${CATALOG_ITEMS.map(item => `- ${item.name} (${item.sku}): £${item.unitPrice} - ${item.category}`).join('\n')}
+
+Extract the requested items and their quantities. Match them to the closest catalog items. Return the result as a valid JSON object with a single property called "items" that contains an array of objects with these fields:
+{
+  "items": [
+    {
+      "name": "exact catalog item name",
+      "sku": "catalog SKU",
+      "quantity": number,
+      "unitPrice": number from catalog,
+      "category": "catalog category"
+    }
+  ]
+}
+
+Be intelligent about matching: "laptops" should match "Dell XPS 13 Laptop", "chairs" should match "Herman Miller Ergonomic Chair", etc.
+If an item cannot be matched, use your best judgment to create a reasonable item with estimated pricing.`
+
+  const response = await spark.llm(prompt, 'gpt-4o', true)
+  const parsed = JSON.parse(response)
+  
+  return parsed.items.map((item: any, idx: number) => ({
+    id: `item-${Date.now()}-${idx}`,
+    name: item.name,
+    sku: item.sku,
+    quantity: item.quantity,
+    unitPrice: item.unitPrice,
+    category: item.category,
+  }))
+}
 
 export function parseOrderText(text: string): Partial<OrderData> {
   const items: OrderItem[] = []

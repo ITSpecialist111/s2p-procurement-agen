@@ -1,141 +1,141 @@
-# Source-to-Pay Procurement Assistant
+# Microsoft 365 Copilot Procurement Agent
 
-A conversational web application that streamlines the procurement process from order entry through payment, demonstrating S2C (Source-to-Contract) and P2P (Procure-to-Pay) workflows.
+An adaptive card-based procurement agent that lives within Microsoft 365 Copilot, enabling users to quickly submit purchase requests through conversational UI and structured forms.
 
 **Experience Qualities**:
-1. **Efficient** - Guides users through complex procurement workflows with minimal friction and clear next steps
-2. **Intelligent** - Provides smart recommendations for suppliers, contracts, and approvals based on order context
-3. **Transparent** - Shows complete visibility into order status, matching logic, and approval requirements at every stage
+1. **Conversational** - Feels like chatting with a helpful procurement assistant that understands natural requests
+2. **Immediate** - Adaptive card interface provides quick, structured input without leaving the Copilot experience
+3. **Intelligent** - Provides smart field suggestions, validation, and contextual help as users fill out requests
 
-**Complexity Level**: Light Application (multiple features with basic state)
-- Handles conversational order entry, PR creation, supplier matching, and order tracking with persistent state management
+**Complexity Level**: Micro Tool (single-purpose)
+- Focused on rapid order submission with smart parsing and validation, presenting as an embedded Copilot agent experience
 
 ## Essential Features
 
-### Feature 1: Natural Language Order Entry
-- **Functionality**: Accepts free-form text or predefined templates to create purchase orders
-- **Purpose**: Reduces friction in order creation by allowing users to describe needs naturally
-- **Trigger**: User types order description or selects quick template
-- **Progression**: Welcome screen → Order input (text/template) → Detail extraction → Confirmation → PR creation
-- **Success criteria**: Order details correctly parsed and stored with all required fields populated
+### Feature 1: Adaptive Order Card Interface
+- **Functionality**: Presents an adaptive card-style form for structured order submission with intelligent field suggestions
+- **Purpose**: Enables fast, error-free order submission without leaving the Copilot chat interface
+- **Trigger**: User opens the agent or types a procurement-related request
+- **Progression**: Agent greeting → Adaptive card display → Field completion → Validation → Submission confirmation
+- **Success criteria**: All required fields captured with smart defaults and validation, order submitted successfully
 
-### Feature 2: Purchase Requisition Creation
-- **Functionality**: Converts orders into structured PRs with policy validation and contract matching
-- **Purpose**: Ensures compliance and optimal supplier selection before PO generation
-- **Trigger**: User confirms order details
-- **Progression**: Order confirmed → Policy check → Contract matching → Supplier recommendation → Approval routing → PR generated
-- **Success criteria**: PR created with unique number, matched contracts, and recommended supplier
+### Feature 2: Natural Language Order Parsing
+- **Functionality**: Interprets user's natural language requests and pre-fills the adaptive card fields
+- **Purpose**: Allows users to quickly start with a conversational request before structured input
+- **Trigger**: User describes what they need in chat ("I need 10 laptops for the London office")
+- **Progression**: User message → LLM parsing → Card pre-populated → User reviews/edits → Submit
+- **Success criteria**: Accurate extraction of items, quantities, locations, and urgency from natural text
 
-### Feature 3: Supplier Selection & Contract Matching
-- **Functionality**: Analyzes available contracts and recommends optimal supplier based on price, performance, and availability
-- **Purpose**: Drives cost savings and supplier performance optimization
-- **Trigger**: PR creation triggers contract database lookup
-- **Progression**: Item lookup → Contract filtering → Score calculation → Recommendation display → User selection
-- **Success criteria**: Top 3 suppliers ranked by composite score with pricing and performance data
+### Feature 3: Smart Field Suggestions
+- **Functionality**: Provides contextual suggestions for delivery locations, budget codes, departments, and common items
+- **Purpose**: Speeds up form completion and reduces errors through guided input
+- **Trigger**: User focuses on a field or begins typing
+- **Progression**: Field focus → Suggestion display → Selection → Validation → Next field
+- **Success criteria**: Relevant suggestions appear instantly, selections auto-complete fields correctly
 
-### Feature 4: Order Tracking Dashboard
-- **Functionality**: Shows complete order lifecycle from PR through payment with 3-way match status
-- **Purpose**: Provides transparency and allows proactive management of procurement pipeline
-- **Trigger**: User searches by PO/PR number or views all orders
-- **Progression**: Dashboard view → Order selection → Status detail → Invoice matching → Payment status
-- **Success criteria**: Real-time status updates with clear visual indicators for each workflow stage
+### Feature 4: Order History & Quick Reorder
+- **Functionality**: Displays recent orders and allows one-click reordering with adjustments
+- **Purpose**: Enables rapid reordering of frequently purchased items
+- **Trigger**: User views order history or says "reorder laptops"
+- **Progression**: History view → Order selection → Card pre-filled → Adjustments → Submit
+- **Success criteria**: Past orders retrieved, card populated accurately, submission creates new order
 
 ## Edge Case Handling
 
-- **Missing Order Details** - Prompt for required fields (location, budget code) with helpful suggestions
-- **No Matching Contracts** - Display manual procurement option with warning about non-contracted rates
-- **Policy Violations** - Block order with clear explanation and required approval level
-- **Over Budget** - Flag for additional approval and show budget impact
-- **Duplicate Orders** - Detect similar recent orders and confirm intentional reorder
+- **Incomplete Description** - Agent prompts for missing details ("What location should I deliver to?")
+- **Invalid Items** - Suggests closest catalog matches or requests more specificity
+- **Over Budget Threshold** - Displays warning and suggests approval requirements before submission
+- **Ambiguous Quantity** - Confirms interpretation ("Did you mean 10 or 10 boxes?")
+- **No Recent Orders** - Shows category-based item browser instead of reorder options
 
 ## Design Direction
 
-The design should feel professional, trustworthy, and efficient - like a premium enterprise software tool. The interface balances data density with clarity, using clean layouts and purposeful color to communicate status and importance. Minimal yet rich - every element serves the user's workflow without decoration.
+The design should feel like a natural extension of Microsoft 365 Copilot - clean, card-based, and conversational. The interface uses the familiar Copilot aesthetic with soft shadows, rounded corners, and a calm color palette that focuses attention on the form without visual noise.
 
 ## Color Selection
 
-**Triadic** - Using blue (trust/corporate), orange (action/urgency), and green (success/approval) to create a balanced enterprise palette that communicates status clearly.
+**Analogous** - Shades of blue-purple creating a cohesive Copilot-like experience that feels calm, trustworthy, and professional.
 
-- **Primary Color**: Deep Blue `oklch(0.45 0.15 250)` - Communicates corporate reliability and trust, used for primary actions and navigation
+- **Primary Color**: Copilot Blue `oklch(0.50 0.14 250)` - Familiar M365 Copilot brand color for primary actions and headers
 - **Secondary Colors**: 
-  - Slate Gray `oklch(0.55 0.02 250)` - Professional supporting color for secondary actions and containers
-  - Warm Orange `oklch(0.70 0.15 50)` - Draws attention to pending actions and urgent items
-- **Accent Color**: Vibrant Blue `oklch(0.55 0.20 250)` - Highlights interactive elements and active states
+  - Soft Slate `oklch(0.92 0.01 250)` - Light background for card sections and input areas
+  - Deep Navy `oklch(0.25 0.05 250)` - Text and strong emphasis elements
+- **Accent Color**: Bright Purple-Blue `oklch(0.60 0.18 270)` - Interactive highlights and active states
 - **Foreground/Background Pairings**:
-  - Background (Light Gray #FAFAFA / oklch(0.98 0 0)): Dark text (#1a1a1a / oklch(0.20 0 0)) - Ratio 16.5:1 ✓
-  - Card (White #FFFFFF / oklch(1 0 0)): Dark text (#1a1a1a / oklch(0.20 0 0)) - Ratio 18.5:1 ✓
-  - Primary (Deep Blue): White text (#FFFFFF / oklch(1 0 0)) - Ratio 7.2:1 ✓
-  - Secondary (Slate): Dark text (#1a1a1a / oklch(0.20 0 0)) - Ratio 5.1:1 ✓
-  - Accent (Vibrant Blue): White text (#FFFFFF / oklch(1 0 0)) - Ratio 4.8:1 ✓
-  - Muted (Light Slate #F1F5F9): Muted text (#64748b / oklch(0.55 0.02 250)) - Ratio 4.6:1 ✓
+  - Background (White #FFFFFF / oklch(1 0 0)): Dark Navy (#1e293b / oklch(0.25 0.05 250)) - Ratio 12.5:1 ✓
+  - Card (Soft White #F8FAFC / oklch(0.99 0.01 250)): Dark Navy - Ratio 11.8:1 ✓
+  - Primary (Copilot Blue): White text (#FFFFFF) - Ratio 6.2:1 ✓
+  - Secondary (Soft Slate): Dark Navy - Ratio 8.5:1 ✓
+  - Accent (Bright Purple-Blue): White text - Ratio 5.1:1 ✓
+  - Muted (Light Slate): Muted Navy (#475569 / oklch(0.45 0.03 250)) - Ratio 4.7:1 ✓
 
 ## Font Selection
 
-Professional, legible sans-serif that conveys clarity and modern enterprise software. Inter provides excellent readability at all sizes with its carefully crafted letter spacing.
+Segoe UI matches the Microsoft 365 ecosystem, providing familiarity and excellent readability. The font choice creates visual continuity with the Copilot interface users know.
 
 - **Typographic Hierarchy**:
-  - H1 (Page Title): Inter SemiBold / 32px / -0.02em letter spacing / 1.2 line height
-  - H2 (Section Header): Inter SemiBold / 24px / -0.01em letter spacing / 1.3 line height
-  - H3 (Card Title): Inter Medium / 18px / normal spacing / 1.4 line height
-  - Body (Content): Inter Regular / 15px / normal spacing / 1.6 line height
-  - Small (Meta): Inter Regular / 13px / normal spacing / 1.5 line height
-  - Button: Inter Medium / 15px / normal spacing
+  - H1 (Agent Title): Segoe UI Semibold / 24px / tight letter spacing / 1.3 line height
+  - H2 (Card Header): Segoe UI Semibold / 18px / normal spacing / 1.4 line height
+  - H3 (Section Label): Segoe UI Regular / 14px / normal spacing / 1.4 line height
+  - Body (Content): Segoe UI Regular / 14px / normal spacing / 1.6 line height
+  - Small (Helper): Segoe UI Regular / 12px / normal spacing / 1.5 line height
+  - Button: Segoe UI Semibold / 14px / normal spacing
 
 ## Animations
 
-Subtle and purposeful - animations guide attention to status changes, form validation, and workflow progression without delaying the user. Quick transitions (200-300ms) maintain professional pace.
+Gentle and responsive - animations should feel like the Microsoft Copilot experience with smooth, quick transitions that guide without delaying. Card appearances use subtle fade-ups, and field interactions provide immediate visual feedback.
 
-- **Purposeful Meaning**: Use gentle fade-ins for status updates, smooth slide transitions between workflow stages, and subtle scale on interactive elements
+- **Purposeful Meaning**: Adaptive card slides up smoothly on appearance, field focus highlights with gentle glow, validation feedback appears with subtle bounce
 - **Hierarchy of Movement**: 
-  1. Critical status changes (order approved, policy violation) - prominent but not jarring
-  2. Conversational responses and recommendations - gentle appearance
-  3. Navigation transitions - smooth slides
-  4. Hover states - instant scale/color shifts
+  1. Agent responses and card appearance - smooth fade-up (300ms)
+  2. Field interactions - instant highlight/glow
+  3. Validation messages - quick fade-in (200ms)
+  4. Submit success - satisfying check animation (400ms)
 
 ## Component Selection
 
 - **Components**: 
-  - Dialog (order confirmation, policy warnings)
-  - Card (order summaries, supplier recommendations, tracking status)
-  - Input + Textarea (natural language order entry)
-  - Button (primary actions, template selection)
-  - Badge (status indicators, approval levels)
-  - Tabs (switching between order entry, tracking, history)
-  - Table (supplier comparison, order history)
-  - Progress (order lifecycle stages)
-  - Separator (visual section breaks)
-  - ScrollArea (long order lists)
+  - Card (main adaptive card container, item display)
+  - Input (text fields for location, department, special requests)
+  - Label (field labels with helper text)
+  - Button (primary submit, secondary actions, quick templates)
+  - Badge (urgency indicators, category tags)
+  - Select (dropdowns for budget codes, departments, urgency)
+  - Separator (visual breaks between card sections)
+  - ScrollArea (scrollable item lists and order history)
+  - Textarea (special requirements, natural language input)
   
 - **Customizations**: 
-  - Custom chat-style message bubbles for conversational interface
-  - Custom timeline component for order tracking progression
-  - Custom supplier comparison cards with score visualization
+  - Adaptive card-style container with elevated shadow and rounded corners
+  - Chat message bubble component for agent responses
+  - Quick action chip buttons for common phrases
+  - Inline validation indicators with icon + message
   
 - **States**: 
-  - Buttons: Default with shadow, hover with lift, active with deeper color, disabled with opacity
-  - Inputs: Default with subtle border, focus with accent ring, error with red border, success with green checkmark
-  - Cards: Elevated shadow on hover for interactive items
+  - Buttons: Soft shadow default, subtle lift on hover, pressed state with scale, disabled with reduced opacity
+  - Inputs: Subtle border default, blue glow ring on focus, green border on valid, red border with shake on error
+  - Card: Slight elevation shadow, hover lift for interactive cards
   
 - **Icon Selection**: 
-  - ShoppingCart (order entry)
-  - ClipboardText (PR creation)
-  - Buildings (supplier selection)
-  - CheckCircle (approval/success)
-  - Warning (policy issues)
-  - Truck (delivery tracking)
-  - Receipt (invoicing)
-  - CreditCard (payment)
+  - ShoppingCart (primary agent icon)
+  - Package (item/product icons)
+  - MapPin (delivery location)
+  - Calendar (delivery dates)
+  - Sparkle (AI suggestions)
+  - CheckCircle (validation success)
+  - Warning (validation errors)
+  - Clock (urgency indicators)
   
 - **Spacing**: 
-  - Container padding: 6 (24px)
-  - Card padding: 4-6 (16-24px)
-  - Section gaps: 8 (32px)
-  - Element gaps: 4 (16px)
+  - Card padding: 6 (24px)
+  - Section gaps: 4 (16px)
+  - Field gaps: 3 (12px)
   - Inline gaps: 2 (8px)
+  - Agent message padding: 4 (16px)
   
 - **Mobile**: 
-  - Stack supplier comparison cards vertically on mobile
-  - Collapse navigation to hamburger menu
-  - Full-width cards and inputs
-  - Larger touch targets (min 44px)
-  - Simplified table views with expandable rows
+  - Full-width card container
+  - Stack all fields vertically
+  - Larger touch targets (min 44px) for all interactive elements
+  - Bottom sheet style for dropdowns
+  - Sticky submit button at bottom

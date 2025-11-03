@@ -1,15 +1,10 @@
 import { Contract, OrderItem } from './types'
 
-export const MOCK_CATALOG: Array<{
-  name: string
-  sku: string
-  category: string
-  unitPrice: number
-}> = [
-  { name: 'Ergonomic Chair', sku: 'FURN-001', category: 'Furniture', unitPrice: 245 },
+export const CATALOG_ITEMS = [
+  { name: 'Herman Miller Ergonomic Chair', sku: 'FURN-001', category: 'Furniture', unitPrice: 245 },
   { name: 'Standing Desk', sku: 'FURN-002', category: 'Furniture', unitPrice: 580 },
-  { name: 'Laptop Dell XPS 15', sku: 'IT-001', category: 'IT Equipment', unitPrice: 1450 },
-  { name: 'Monitor 27" 4K', sku: 'IT-002', category: 'IT Equipment', unitPrice: 420 },
+  { name: 'Dell XPS 13 Laptop', sku: 'IT-001', category: 'IT Equipment', unitPrice: 1450 },
+  { name: '27" 4K Monitor', sku: 'IT-002', category: 'IT Equipment', unitPrice: 420 },
   { name: 'Wireless Keyboard', sku: 'IT-003', category: 'IT Equipment', unitPrice: 85 },
   { name: 'Wireless Mouse', sku: 'IT-004', category: 'IT Equipment', unitPrice: 55 },
   { name: 'Printer Paper A4 (Box)', sku: 'SUPP-001', category: 'Office Supplies', unitPrice: 28 },
@@ -20,11 +15,13 @@ export const MOCK_CATALOG: Array<{
   { name: 'Water Cooler', sku: 'FAC-003', category: 'Facilities', unitPrice: 180 },
 ]
 
+export const MOCK_CATALOG = CATALOG_ITEMS
+
 export const MOCK_CONTRACTS: Contract[] = [
   {
     id: 'C-001',
     supplier: 'Office Furniture Direct',
-    item: 'Ergonomic Chair',
+    item: 'Herman Miller Ergonomic Chair',
     sku: 'FURN-001',
     negotiatedPrice: 245,
     contractExpires: '2025-12-31',
@@ -35,7 +32,7 @@ export const MOCK_CONTRACTS: Contract[] = [
   {
     id: 'C-002',
     supplier: 'Workspace Solutions Ltd',
-    item: 'Ergonomic Chair',
+    item: 'Herman Miller Ergonomic Chair',
     sku: 'FURN-001',
     negotiatedPrice: 240,
     contractExpires: '2026-03-31',
@@ -57,7 +54,7 @@ export const MOCK_CONTRACTS: Contract[] = [
   {
     id: 'C-004',
     supplier: 'Tech Solutions Ltd',
-    item: 'Laptop Dell XPS 15',
+    item: 'Dell XPS 13 Laptop',
     sku: 'IT-001',
     negotiatedPrice: 1450,
     contractExpires: '2026-06-30',
@@ -68,7 +65,7 @@ export const MOCK_CONTRACTS: Contract[] = [
   {
     id: 'C-005',
     supplier: 'IT Hardware Pro',
-    item: 'Laptop Dell XPS 15',
+    item: 'Dell XPS 13 Laptop',
     sku: 'IT-001',
     negotiatedPrice: 1480,
     contractExpires: '2025-09-30',
@@ -79,7 +76,7 @@ export const MOCK_CONTRACTS: Contract[] = [
   {
     id: 'C-006',
     supplier: 'Tech Solutions Ltd',
-    item: 'Monitor 27" 4K',
+    item: '27" 4K Monitor',
     sku: 'IT-002',
     negotiatedPrice: 420,
     contractExpires: '2026-06-30',
@@ -90,7 +87,7 @@ export const MOCK_CONTRACTS: Contract[] = [
   {
     id: 'C-007',
     supplier: 'Display Experts',
-    item: 'Monitor 27" 4K',
+    item: '27" 4K Monitor',
     sku: 'IT-002',
     negotiatedPrice: 410,
     contractExpires: '2026-01-31',
@@ -244,13 +241,10 @@ export const MOCK_CONTRACTS: Contract[] = [
 ]
 
 export const BUDGET_CODES = [
-  'LON-OPERATIONS',
-  'LON-FACILITIES',
-  'IT-INFRASTRUCTURE',
-  'NYC-OPERATIONS',
-  'NYC-FACILITIES',
-  'MARKETING-GLOBAL',
-  'HR-GLOBAL',
+  'DEPT-IT-001',
+  'DEPT-OPS-002',
+  'DEPT-HR-003',
+  'DEPT-FAC-004',
 ]
 
 export const ORDER_TEMPLATES = [
@@ -269,8 +263,8 @@ export const ORDER_TEMPLATES = [
     name: 'IT Equipment Pack',
     icon: '💻',
     items: [
-      { name: 'Laptop Dell XPS 15', quantity: 1 },
-      { name: 'Monitor 27" 4K', quantity: 2 },
+      { name: 'Dell XPS 13 Laptop', quantity: 1 },
+      { name: '27" 4K Monitor', quantity: 2 },
       { name: 'Wireless Keyboard', quantity: 1 },
       { name: 'Wireless Mouse', quantity: 1 },
     ],

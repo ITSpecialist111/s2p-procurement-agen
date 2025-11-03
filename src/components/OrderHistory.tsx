@@ -3,8 +3,8 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
-import { ArrowLeft, Package, MapPin, CalendarBlank, ArrowClockwise } from '@phosphor-icons/react'
-import { OrderData } from '@/lib/types'
+import { ArrowLeft, Package, MapPin, CalendarBlank, ArrowClockwise, Clock, CheckCircle } from '@phosphor-icons/react'
+import { OrderData, OrderStatus } from '@/lib/types'
 import { motion } from 'framer-motion'
 
 interface OrderHistoryProps {
@@ -16,6 +16,37 @@ interface OrderHistoryProps {
 export function OrderHistory({ orders, onReorder, onBack }: OrderHistoryProps) {
   const getUrgencyColor = (urgency: string) => {
     return urgency === 'expedited' ? 'bg-orange-500/10 text-orange-700' : 'bg-blue-500/10 text-blue-700'
+  }
+
+  const getStatusBadge = (status: OrderStatus) => {
+    switch (status) {
+      case 'pending-approval':
+        return (
+          <Badge variant="outline" className="bg-warning/10 text-warning border-warning/20">
+            <Clock size={12} className="mr-1" />
+            Pending Approval
+          </Badge>
+        )
+      case 'approved':
+        return (
+          <Badge variant="outline" className="bg-success/10 text-success border-success/20">
+            <CheckCircle size={12} className="mr-1" />
+            Approved
+          </Badge>
+        )
+      case 'draft':
+        return (
+          <Badge variant="outline" className="bg-muted text-muted-foreground">
+            Draft
+          </Badge>
+        )
+      default:
+        return (
+          <Badge variant="outline">
+            {status.replace(/-/g, ' ')}
+          </Badge>
+        )
+    }
   }
 
   const formatDate = (dateString: string) => {
@@ -59,6 +90,7 @@ export function OrderHistory({ orders, onReorder, onBack }: OrderHistoryProps) {
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-sm font-semibold text-foreground">Order #{order.id.slice(-8)}</span>
+                        {getStatusBadge(order.status)}
                         <Badge variant="secondary" className={getUrgencyColor(order.urgency)}>
                           {order.urgency}
                         </Badge>

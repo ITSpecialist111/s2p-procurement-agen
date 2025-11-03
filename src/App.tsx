@@ -7,15 +7,17 @@ import { AgentHeader } from '@/components/AgentHeader'
 import { ChatMessage } from '@/components/ChatMessage'
 import { QuickActions } from '@/components/QuickActions'
 import { OrderHistory } from '@/components/OrderHistory'
+import { ApprovalFlow } from '@/components/ApprovalFlow'
 import { OrderData } from '@/lib/types'
 import { motion, AnimatePresence } from 'framer-motion'
 
-type AppView = 'welcome' | 'order-card' | 'history'
+type AppView = 'welcome' | 'order-card' | 'history' | 'approval'
 
 function App() {
   const [view, setView] = useState<AppView>('welcome')
   const [orderText, setOrderText] = useState('')
   const [orders, setOrders] = useKV<OrderData[]>('procurement-orders', [])
+  const [currentOrder, setCurrentOrder] = useState<OrderData | null>(null)
 
   const handleQuickAction = (text: string) => {
     setOrderText(text)
@@ -25,15 +27,12 @@ function App() {
   const handleOrderSubmit = (order: OrderData) => {
     setOrders((current) => {
       const existing = current || []
-      return [...existing, order]
+      return [...existing, { ...order, status: 'pending-approval' }]
     })
     
-    toast.success('Order submitted successfully!', {
-      description: `Order #${order.id} has been created and sent for approval.`,
-    })
-    
+    setCurrentOrder({ ...order, status: 'pending-approval' })
     setOrderText('')
-    setView('welcome')
+    setView('approval')
   }
 
   const handleReorder = (order: OrderData) => {
@@ -115,6 +114,24 @@ function App() {
                   orders={orders || []}
                   onReorder={handleReorder}
                   onBack={() => setView('welcome')}
+                />
+              </motion.div>
+            )}
+
+            {view === 'approval' && currentOrder && (
+              <motion.div
+                key="approval"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                <ApprovalFlow
+                  order={currentOrder}
+                  onBack={() => {
+                    setCurrentOrder(null)
+                    setView('welcome')
+                  }}
                 />
               </motion.div>
             )}
